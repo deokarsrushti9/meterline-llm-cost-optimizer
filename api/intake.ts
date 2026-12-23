@@ -1,6 +1,5 @@
 import { parseIntake } from '../src/intake.ts';
 import { MODELS } from '../src/models.ts';
-export const config = { runtime: 'edge' };
 
 const IP_HOURLY = 10, MAX_CHARS = 2000;
 // Money in millionths of a dollar. Each call reserves more than its worst case before it runs.
