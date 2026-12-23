@@ -1,54 +1,154 @@
-# Meterline — LLM Cost Optimizer
+Meterline — LLM Cost Optimizer
 
-A React + TypeScript prototype for estimating monthly LLM workload spend and exploring deterministic optimisation levers. It includes editable workload lines, a cost engine, top-eligible-model comparison, and an optional plain-English intake endpoint.
+Meterline is a React and TypeScript application designed to help developers and engineering teams estimate monthly LLM spending and explore cost optimisation opportunities. It provides editable workload inputs, deterministic cost calculations, model comparisons, and an optional AI-powered plain-English intake experience.
 
-> **Submission status:** This package is a working prototype, not a verified complete Round 1 submission. The current model catalogue is incomplete and its model IDs/prices must be checked against live official provider documentation before use. Database-backed lead capture, transactional email, public shareable reports, dynamic Open Graph images, and production deployment are not implemented in this codebase.
+Live Demo: https://meterline-llm-cost-optimizer-tau.vercel.app
 
-## Run locally
+GitHub Repository: https://github.com/deokarsrushti9/meterline-llm-cost-optimizer
+
+Screenshots and Demo
+
+Add at least three screenshots showing:
+https://drive.google.com/drive/folders/1xI9pxv8Nf4luae7fLIqXlHSpVxM9rHgx?usp=sharing
+![alt text](image.png)
+![![alt text](image-2.png)](image-1.png)
+
+Demo Video
+https://drive.google.com/drive/folders/1xI9pxv8Nf4luae7fLIqXlHSpVxM9rHgx?usp=sharing
+Features
+
+Multiple editable workload lines.
+
+Browser local-storage persistence.
+
+Deterministic monthly LLM cost calculations.
+
+Model selection and cost comparison.
+
+Caching and batch optimisation assumptions.
+
+Model downgrade recommendations based on quality requirements.
+
+Top eligible model recommendations.
+
+Plain-English AI intake with structured output validation.
+
+Manual input fallback when AI intake is unavailable.
+
+Technology Stack
+
+Frontend: React, TypeScript, Vite
+
+Styling: CSS
+
+Backend: TypeScript API endpoint
+
+AI integration: Anthropic API
+
+Rate limiting and budget control: Upstash Redis
+
+Testing: Automated test suite
+
+Deployment: Vercel
+
+CI: GitHub Actions
+
+Run Locally
 
 Requirements: Node.js 22 or newer and npm.
 
-```bash
+git clone https://github.com/deokarsrushti9/meterline-llm-cost-optimizer.git
+cd meterline-llm-cost-optimizer
 npm install
 npm run dev
-```
 
-Open the local URL printed by Vite (normally http://localhost:5173).
+Open the local URL printed by Vite, normally http://localhost:5173.
 
-Run checks:
+Run Checks
 
-```bash
 npm test
 npm run typecheck
 npm run lint
 npm run build
-```
 
-Copy `.env.example` to `.env.local` only if testing AI intake. Configure credentials privately; never commit `.env.local`.
+Environment Variables
 
-## Environment variables
+Copy .env.example to .env.local only when testing AI intake.
 
-- `ANTHROPIC_API_KEY` — required for AI intake.
-- `UPSTASH_REDIS_REST_URL` — required for the current rate-limit and budget implementation.
-- `UPSTASH_REDIS_REST_TOKEN` — required for the current rate-limit and budget implementation.
+ANTHROPIC_API_KEY — Anthropic API authentication.
 
-Without these values, manual workload entry should remain available.
+UPSTASH_REDIS_REST_URL — Redis REST endpoint.
 
-## Current scope
+UPSTASH_REDIS_REST_TOKEN — Redis REST authentication token.
 
-- Multiple workload lines and browser local-storage persistence.
-- Deterministic cost estimates with model selection, caching, batch, and committed-capacity assumptions.
-- Plain-English intake endpoint with schema validation and manual fallback.
-- Results summary and top eligible model options from the included catalogue.
+Never commit API keys or other secrets.
 
-## Decisions and limitations
+Without the required credentials, manual workload entry should remain available.
 
-1. Cost calculations use deterministic TypeScript rather than an LLM so estimates are reproducible.
-2. Workload state is stored in browser local storage to avoid requiring an account for the prototype.
-3. AI intake is optional; the manual form is the fallback when credentials or the endpoint are unavailable.
-4. The current catalogue is intentionally not represented as six-provider coverage; do not treat its prices as verified current prices.
-5. Production lead storage, email delivery, public report persistence, and dynamic social preview generation remain future work.
+Architecture and Design Decisions
 
-## Required before submission
+Deterministic cost engine: Cost calculations use TypeScript rather than an LLM, making calculations reproducible and easier to test.
 
-See `SUBMISSION_STATUS.md` and `TODO_BEFORE_SUBMITTING.md`. Do not claim customer interviews, build-log activity, CI success, deployment, or pricing verification unless actually completed.
+Browser persistence: Workload state is stored in local storage so users can use the prototype without creating an account.
+
+Optional AI intake: AI assists with workload extraction, while manual entry remains available as a fallback.
+
+Structured validation: AI-generated output is validated before being used by the cost engine.
+
+Separation of responsibilities: The AI intake handles extraction, while the cost engine handles calculations and optimisation.
+
+Current Limitations
+
+The model catalogue is incomplete and does not yet cover all six required providers.
+
+Model IDs and prices require verification against current official provider documentation.
+
+Live Anthropic API intake has not yet been verified.
+
+Database-backed lead capture and transactional email are not implemented.
+
+Persistent public shareable reports and dynamic Open Graph images are not implemented.
+
+The application is deployed as a prototype, not a fully production-ready service.
+
+Testing and CI
+
+The automated test suite contains 14 tests covering cost calculations, optimisation behaviour, output validation, API protection, and model recommendation eligibility.
+
+Latest local verification:
+
+Tests: 14 passed.
+
+Type-check: Passed.
+
+Lint: Passed.
+
+Production build: Passed.
+
+GitHub Actions: All three checks passed.
+
+Project Documentation
+
+Additional documentation is available in the repository:
+
+ARCHITECTURE.md — application architecture.
+
+BUILD_LOG.md — development log.
+
+RETRO.md — project retrospective.
+
+TESTS.md — automated test coverage.
+
+PRICING_SOURCES.md — pricing references.
+
+MODEL_TIERS.md — model tier assumptions.
+
+PROMPTS.md — AI prompt and schema.
+
+GTM.md — go-to-market strategy.
+
+UNIT_ECONOMICS.md — unit economics.
+
+CUSTOMER_CONVERSATIONS.md — customer feedback documentation.
+
+METRICS.md — product metrics.

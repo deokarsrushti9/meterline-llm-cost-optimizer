@@ -1,28 +1,39 @@
-# Landing Copy
+Landing Copy — Meterline
 
-## Hero
-**Find where your LLM spend can shrink.**
+Hero
 
-Compare workload costs and explore model, caching, and batch opportunities before changing production traffic.
+Find where your LLM spend can shrink.
 
-**Primary CTA:** Analyse my workload
+Compare workload costs and explore model selection, prompt caching, and batch-processing opportunities before changing production traffic.
 
-## Social proof
-**Mocked concept only — not customer testimonials:** “A clearer view of where inference spend goes.”
+Primary CTA: Analyse My Workload
 
-## FAQ
+Supporting message: Understand your current LLM spending, compare eligible alternatives, and explore potential savings while considering workload quality requirements.
 
-### Is my data stored?
-In this prototype, workload lines are stored in browser local storage. Do not enter confidential prompts or sensitive business data. A production report-storage feature is not implemented.
+Social Proof
 
-### How accurate is this?
-Results are estimates based on the model catalogue and assumptions included in the project. Verify live provider pricing and benchmark suitability before making production changes.
+Mocked concept only — not an actual customer testimonial.
 
-### Does the calculator send my prompt to an AI model?
-Plain-English intake sends the description to the configured Anthropic API when credentials are configured. Manual entry and deterministic cost calculations do not require an LLM.
+"A clearer view of where inference spend goes."
 
-### Does this change my production model routing?
-No. The prototype provides estimates and recommendations only; it does not route live production traffic.
+Frequently Asked Questions
 
-### Is Meterline committed capacity included?
-The engine has an illustrative 20% committed-capacity assumption. It is not a quote or guarantee; confirm commercial terms directly.
+1. Is my data stored?
+
+In this prototype, workload lines are stored in browser local storage. Do not enter confidential prompts or sensitive business information. Persistent server-side report storage is not currently implemented.
+
+2. How accurate are the cost estimates?
+
+Results are estimates based on the model catalogue, pricing assumptions, and optimisation rules included in the project. Provider prices and model capabilities can change. Verify current official pricing and benchmark suitability before making production changes.
+
+3. Does the calculator send my prompt to an AI model?
+
+Plain-English intake sends the workload description to the configured Anthropic API when the required credentials are available. Manual workload entry and deterministic cost calculations do not require an LLM.
+
+4. Does Meterline change my production model routing?
+
+No. Meterline is an estimation and recommendation prototype. It does not modify production traffic, deploy models, or automatically change routing configurations.
+
+5. Is committed capacity included?
+
+The cost engine includes an illustrative 20% committed-capacity discount assumption. This is not a guaranteed discount or commercial quotation. Actual eligibility and pricing must be confirmed directly with Meterline.
